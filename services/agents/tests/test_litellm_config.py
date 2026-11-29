@@ -145,3 +145,26 @@ def test_num_retries_stays_a_literal():
         f"num_retries must stay an int literal, got {num_retries!r}: "
         "LiteLLM does not coerce router_settings and `num_retries > 0` raises on a string"
     )
+
+
+# ---------------------------------------------------------------------------
+# Google AI Studio / Gemini on the bundled LiteLLM gateway
+# ---------------------------------------------------------------------------
+
+
+def test_compose_forwards_gemini_key_only_to_gateway():
+    """The key belongs in Dokploy secrets and reaches LiteLLM, not app services."""
+    compose = yaml.safe_load(COMPOSE_PATH.read_text(encoding="utf-8"))
+    env = compose["services"]["litellm"]["environment"]
+    assert env["GEMINI_API_KEY"] == "${GEMINI_API_KEY:-}"
+    for service_name, service in compose["services"].items():
+        if service_name != "litellm":
+            assert "GEMINI_API_KEY" not in (service.get("environment") or {})
+
+
+def test_gemini_provider_is_recognized_for_role_overrides():
+    """An explicit Gemini model must not be discarded by start.py's tier guard."""
+    import runpy
+
+    launcher = runpy.run_path(str(REPO_ROOT / "infra" / "litellm" / "start.py"))
+    assert launcher["_provider"]("gemini/gemini-3.8-flash") == "gemini"
