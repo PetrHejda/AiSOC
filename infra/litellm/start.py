@@ -46,7 +46,7 @@ MODEL_TIERS = {
 # These provider routes already have documented deployments in this repository.
 # Match by full provider prefix: an arbitrary or bare model name is not proof
 # that changing it would preserve provider routing.
-MODEL_PROVIDERS = frozenset({"anthropic", "bedrock", "ollama", "ollama_chat", "openai"})
+MODEL_PROVIDERS = frozenset({"anthropic", "bedrock", "gemini", "ollama", "ollama_chat", "openai"})
 
 
 def _provider(model: str) -> str | None:
