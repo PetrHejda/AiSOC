@@ -1176,6 +1176,8 @@ services:
       # These are gateway-only; a tenant's BYOK remains separate.
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      # Gemini API is billed through Google AI Studio; keep the key in Dokploy secrets only.
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       AWS_BEARER_TOKEN_BEDROCK: ${AWS_BEARER_TOKEN_BEDROCK:-}
       AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
       AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
